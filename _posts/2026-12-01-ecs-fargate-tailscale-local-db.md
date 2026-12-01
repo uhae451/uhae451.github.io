@@ -41,7 +41,7 @@ AWS가 Tailscale에 접근 권한을 요청하는 것이 아니라, Tailscale �
 AWS Secrets Manager 콘솔에 접속해서 **새 보안 암호 저장 > 다른 유형의 보안 암호**를 선택한다.
 키/값 페어에 보안 암호 키 `TS_AUTHKEY`를 등록하고, 보안 암호 값에는 Tailscale에서 받은 키 값을 등록한다.
 
-![Secrets Manager에서 다른 유형의 보안 암호로 TS_AUTHKEY 등록](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202026-12-01%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%207.39.41.png)
+![Secrets Manager에서 다른 유형의 보안 암호로 TS_AUTHKEY 등록](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202026-12-01%20%EC%98%A4%ED%9B%84%207.39.41.png)
 
 이때 사용한 `TS_AUTHKEY`는 임의 값이어도 상관없지만, 이후 Tailscale 컨테이너를 생성할 때 그대로 사용하게 된다.
 이렇게 생성한 보안 암호의 ARN을 복사해 둔다. ARN은 AWS 내부에서 특정 리소스를 식별하는 고유한 주소다.
@@ -69,7 +69,7 @@ AWS Secrets Manager 콘솔에 접속해서 **새 보안 암호 저장 > 다른 �
 
 이렇게 해야 ECS가 실행될 때 Secrets Manager에서 인증키를 가져올 수 있다.
 
-![ecsTaskExecutionRole에 추가한 Secrets Manager 읽기 정책](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202026-12-01%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%207.55.37.png)
+![ecsTaskExecutionRole에 추가한 Secrets Manager 읽기 정책](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202026-12-01%20%EC%98%A4%ED%9B%84%207.55.37.png)
 
 ### 3. AWS ECS 설정
 
@@ -105,7 +105,7 @@ AWS Secrets Manager 콘솔에 접속해서 **새 보안 암호 저장 > 다른 �
 |---|---|---|
 | TS_AUTHKEY | ValueFrom | 앞에서 복사한 Secrets Manager ARN |
 
-![Tailscale 컨테이너 환경 변수 설정](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202026-12-01%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%208.16.09.png)
+![Tailscale 컨테이너 환경 변수 설정](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202026-12-01%20%EC%98%A4%ED%9B%84%208.16.09.png)
 
 태스크가 실행되면 Tailscale 컨테이너가 인증키를 이용해 자동으로 개인 Tailscale 네트워크에 등록된다.
 
@@ -130,7 +130,7 @@ Fargate에서는 일반적인 VPN 네트워크 인터페이스를 사용하는 �
 5432는 Postgres, 27017은 Mongo 포트이므로 사용하는 DB만 등록하면 된다.
 gost는 Spring Boot의 DB 통신을 Tailscale로 전달해 주는 역할을 한다.
 
-![db-proxy 컨테이너의 도커 명령 설정](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202026-12-01%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%208.17.32.png)
+![db-proxy 컨테이너의 도커 명령 설정](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202026-12-01%20%EC%98%A4%ED%9B%84%208.17.32.png)
 
 #### 3-3. 기존 Spring 컨테이너 수정
 
@@ -163,19 +163,19 @@ ECS가 Secrets Manager에서 키를 꺼내 오려면 권한이 필요한데 그�
 
 로그를 보려고 했더니 아무것도 없었다. 확인해 보니 Tailscale 컨테이너는 로그 수집이 꺼진 상태여서 죽은 이유가 나오지 않았던 것이다.
 
-![컨테이너 로그 수집 사용 체크](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202026-12-01%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%208.33.49.png)
+![컨테이너 로그 수집 사용 체크](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202026-12-01%20%EC%98%A4%ED%9B%84%208.33.49.png)
 
 ### 3. 로그를 켜 보니 Tailscale 키가 유효하지 않았다
 
 로그를 켜고 나서야 원인을 확인할 수 있었다. Tailscale 키가 유효하지 않다는 에러였다.
 
-![Tailscale 컨테이너 로그의 invalid key 에러](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202026-12-01%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%208.35.18.png)
+![Tailscale 컨테이너 로그의 invalid key 에러](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202026-12-01%20%EC%98%A4%ED%9B%84%208.35.18.png)
 
 담당 서버 팀원과 확인해 봤지만 유효기간은 넉넉했고 오타 같은 문제도 없었다.
 문제는 Tailscale 컨테이너에 등록한 `TS_AUTHKEY`의 값이었다. ARN 뒤에, Secrets Manager에 등록한 보안 암호 키를 `:TS_AUTHKEY::` 형태로 추가해야 했다.
 해당 환경 변수를 수정한 뒤 정상적으로 서비스가 배포되었다.
 
-![valueFrom ARN 뒤에 :TS_AUTHKEY:: 추가](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202026-12-01%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%208.38.11.png)
+![valueFrom ARN 뒤에 :TS_AUTHKEY:: 추가](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202026-12-01%20%EC%98%A4%ED%9B%84%208.38.11.png)
 
 ### 4. 배포는 성공했는데 퍼블릭 IP로 접속하니 아무 화면도 나오지 않았다
 
@@ -183,7 +183,7 @@ ECS가 Secrets Manager에서 키를 꺼내 오려면 권한이 필요한데 그�
 이 서비스는 기본 VPC에서 생성되는 default 보안 그룹을 사용했는데, default 보안 그룹의 인바운드 규칙은 "모든 트래픽, 모든 프로토콜, 모든 포트 범위" 하나뿐이었다.
 여기에 **사용자 지정 TCP, TCP 프로토콜, 8080 포트, 소스 0.0.0.0/0** 규칙을 추가하자 퍼블릭 IP로 정상 접속되는 것을 확인했다.
 
-![default 보안 그룹 인바운드 규칙에 8080 포트 추가](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202026-12-01%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%208.43.40.png)
+![default 보안 그룹 인바운드 규칙에 8080 포트 추가](/assets/img/2026-12-01-ecs-fargate-tailscale-local-db/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202026-12-01%20%EC%98%A4%ED%9B%84%208.43.40.png)
 
 ## 마무리
 
