@@ -143,7 +143,7 @@ _성공: 새 키로 machineAuthorized=true_
 **Result**
 DB 비용 없이 ECS 배포를 마쳤고, 앱 코드는 한 줄도 바꾸지 않았다.
 에러 메시지가 없을 때는 **로그를 컨테이너 단위로** 보는 게 가장 빨랐다. 콘솔 입력보다 JSON으로 태스크 정의를 관리하는 게 실수가 적다는 것도 배웠다.
-자세한 과정은 [RDS 없이 ECS에 배포하고 팀원 PC의 DB 연결하기]([블로그 글 링크]) 글에 따로 정리했다.
+자세한 과정은 [RDS 없이 ECS에 배포하고 팀원 PC의 DB 연결하기](/posts/ecs-fargate-tailscale-local-db/) 글에 따로 정리했다.
 
 ### 4-2. 추천으로 만든 관심사에는 라운지가 생기지 않던 문제
 
@@ -187,7 +187,7 @@ _배포 마지막 단계에서 DuckDNS 갱신 OK_
 
 **Result**
 배포가 끝나면 주소가 자동으로 새 IP를 가리키게 됐고, 팀원들은 같은 주소 하나로만 접속하면 됐다 ([PR #106](https://github.com/uhae451/sb15-monew-team02/pull/106)). 추가 비용은 없다.
-과정은 [ECS Fargate 재배포마다 바뀌는 IP, ALB 없이 DuckDNS로 고정 주소 만들기]([블로그 글 링크]) 글에 정리했다.
+과정은 [ECS Fargate 재배포마다 바뀌는 IP, ALB 없이 DuckDNS로 고정 주소 만들기](/posts/ecs-fargate-duckdns-fixed-domain/) 글에 정리했다.
  
 ---
 
